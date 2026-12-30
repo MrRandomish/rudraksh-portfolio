@@ -1,43 +1,203 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
   Copy,
-  Cpu,
   Download,
-  GitPullRequest,
   Github,
   Mail,
-  Sparkles,
-  Youtube,
+  X,
 } from 'lucide-react';
 import HeroScene from './components/HeroScene.jsx';
-import {
-  BOOKS,
-  BUDDYOS_SPECS,
-  HARDWARE,
-  LINKS,
-  PRS,
-  SOFTWARE_ITEMS,
-  STACK,
-} from './data/profile.js';
+import { LINKS } from './data/profile.js';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
+const WORKS = [
+  {
+    id: 'buddyos',
+    category: 'Software',
+    year: '2026',
+    title: 'BuddyOS',
+    subtitle: 'Local-first AI desktop assistant with offline voice & memory',
+    badge: 'Flagship · v0.3.0',
+    description:
+      'A desktop assistant with three personalities (JARVIS, FRIDAY, ULTRON), wake phrases and double-clap activation, project-isolated SQLite/FTS5 memory, and Windows UI Automation. Engineered to run on everyday laptops (i3-1215U / 8 GB RAM).',
+    note: 'Public v0.3.0 still documents inherited runtime dependencies; removing them for a standalone architecture is ongoing work.',
+    specs: [
+      ['Shell', 'Tauri 2 · Rust'],
+      ['Sidecar', 'Node.js 24.22.2'],
+      ['Memory', 'SQLite + FTS5'],
+      ['Voice', 'Parakeet TDT 0.6B v3 · ONNX'],
+      ['Audio', 'Rust · CPAL'],
+      ['Local AI', 'Ollama · LM Studio'],
+    ],
+    links: [
+      { label: 'Website', href: LINKS.buddyosSite, primary: true },
+      { label: 'GitHub', href: LINKS.buddyosRepo },
+      { label: 'Releases', href: LINKS.buddyosReleases },
+    ],
+  },
+  {
+    id: 'rboost',
+    category: 'Software',
+    year: '2025',
+    title: 'RBoost PRO',
+    subtitle: 'Lightweight Windows PC optimisation utility · 104 downloads',
+    badge: 'Uptodown · v1.1',
+    description:
+      'One-click optimisation, RAM and Windows service tuning, Chrome/Edge cleanup, restore points, and a PowerShell App Residue Remover. Dark-mode CustomTkinter GUI with zero ads or telemetry.',
+    specs: [
+      ['Stack', 'Python · CustomTkinter · PowerShell'],
+      ['Platform', 'Windows'],
+      ['Downloads', '104 listed on Uptodown'],
+    ],
+    links: [
+      { label: 'Download on Uptodown', href: LINKS.rboostUptodown, primary: true, download: true },
+      { label: 'Website', href: LINKS.rboostSite },
+      { label: 'Source', href: LINKS.rboostRepo },
+    ],
+  },
+  {
+    id: 'ipchat',
+    category: 'Software',
+    year: '2025',
+    title: 'IP Chat',
+    subtitle: 'Direct IP-based Windows messaging — no accounts, no central server',
+    badge: 'Uptodown · 2.2 MB',
+    description:
+      'Co-owned lightweight CLI messaging application for direct one-to-one communication over IP addresses. Distributed as a 2.2 MB Windows installer on Uptodown and itch.io.',
+    specs: [
+      ['Size', '2.2 MB installer'],
+      ['Mode', 'Direct IP · CLI'],
+      ['Platform', 'Windows'],
+    ],
+    links: [
+      { label: 'Download on Uptodown', href: LINKS.ipchatUptodown, primary: true, download: true },
+      { label: 'Web Page', href: LINKS.ipchatWeb },
+      { label: 'Repo', href: LINKS.ipchatRepo },
+    ],
+  },
+  {
+    id: 'kali',
+    category: 'Books',
+    year: '2026',
+    title: 'The Legend of Kali — Part 1',
+    subtitle: '62,844-word sci-fi mythology novel manuscript',
+    badge: 'Manuscript Complete',
+    description:
+      'Full-length novel blending Indian mythology with science fiction, written between May and July 2026. Submitted for publishing and literary representation to Siyahi, The Book Bakers, and BukAnt.',
+    specs: [
+      ['Genre', 'Sci-Fi Mythology'],
+      ['Length', '62,844 words'],
+      ['Submitted to', 'Siyahi · The Book Bakers · BukAnt'],
+    ],
+    links: [],
+  },
+  {
+    id: 'ghast',
+    category: 'Books',
+    year: '2026',
+    title: 'A Ghostly Ghast',
+    subtitle: 'Self-published sci-fi book on BriBooks · 33 pages',
+    badge: 'Published · BriBooks',
+    description:
+      'Published independently on BriBooks in May 2026 under Sci-Fi & The Future. Opens on the 2nd of April with a forest picnic alongside best friend Aarav.',
+    specs: [
+      ['Platform', 'BriBooks'],
+      ['Length', '33 pages'],
+      ['Released', 'May 2026'],
+    ],
+    links: [
+      { label: 'Read on BriBooks', href: LINKS.bribooks, primary: true, book: true },
+    ],
+  },
+  {
+    id: 'pill-dispenser',
+    category: 'Hardware',
+    year: '2025',
+    title: 'IoT Smart Pill Dispenser',
+    subtitle: 'NTP-synced ESP32 medication dispenser with IR pickup check',
+    badge: 'Prototype',
+    description:
+      'ESP32 firmware synced via free NTP time servers and Arduino IoT Cloud to trigger two servos, sound an alert buzzer, and verify pill retrieval with an IR confirmation sensor.',
+    specs: [
+      ['Board', 'ESP32'],
+      ['Stack', 'Arduino C/C++ · NTP · Arduino IoT Cloud'],
+      ['Actuators', '2× Servos · Buzzer · IR Sensor'],
+    ],
+    links: [],
+  },
+  {
+    id: 'cropcraft',
+    category: 'Hardware',
+    year: '2026',
+    title: 'CropCraft Digital Banker',
+    subtitle: 'Arduino LCD ATM & balance tracker for an agricultural board game',
+    badge: 'Prototype',
+    description:
+      'Designed for the Kaushal Vikas school project — an Arduino-based digital banker using pushbuttons and an LCD display to add, deduct, and store player balances.',
+    specs: [
+      ['Board', 'Arduino'],
+      ['Parts', 'Pushbuttons · LCD Module'],
+    ],
+    links: [],
+  },
+  {
+    id: 'avishkaar',
+    category: 'Hardware',
+    year: '2025',
+    title: 'Avishkaar Robotics Builds',
+    subtitle: 'Chaukidaar Patrol Bot & ArcherBot',
+    badge: 'Microdegree',
+    description:
+      'Autonomous patrol and mechanism-based robotics builds assembled and programmed for the Avishkaar Robotics Advanced Milestone Microdegree.',
+    specs: [
+      ['Course', 'Avishkaar Advanced Milestone'],
+      ['Builds', 'Chaukidaar Patrol Bot · ArcherBot'],
+    ],
+    links: [
+      { label: 'YouTube Demos', href: LINKS.youtubeRobotics, primary: true },
+      { label: 'Certificate', href: LINKS.certificate },
+    ],
+  },
+];
+
+const FILTERS = ['All', 'Software', 'Books', 'Hardware'];
+
+const PRS = [
+  { id: '#11', title: 'Fix selftest() offline fallback', href: LINKS.zehenPr11 },
+  { id: '#12', title: 'Stub LOCAL_FILE in test_ai_answers.py', href: LINKS.zehenPr12 },
+  { id: '#13', title: 'Guard missing uiautomation in ui_tabs()', href: LINKS.zehenPr13 },
+];
 
 export default function App() {
-  const [activeApp, setActiveApp] = useState(SOFTWARE_ITEMS[0].id);
+  const [filter, setFilter] = useState('All');
+  const [selected, setSelected] = useState(null);
   const [copied, setCopied] = useState(false);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
-  const currentApp = SOFTWARE_ITEMS.find((item) => item.id === activeApp) || SOFTWARE_ITEMS[0];
+  const filtered = filter === 'All' ? WORKS : WORKS.filter((w) => w.category === filter);
 
-  const handleCopy = async () => {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = selected ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selected]);
+
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(LINKS.email);
       setCopied(true);
@@ -48,452 +208,234 @@ export default function App() {
   };
 
   return (
-    <div className="app">
+    <div className="shell">
       <HeroScene />
-      <div className="ambient-scrim" aria-hidden="true" />
-      <motion.div className="progress-rail" style={{ scaleX }} aria-hidden="true" />
+      <div className="scrim" aria-hidden="true" />
+      <motion.div className="progress" style={{ scaleX }} aria-hidden="true" />
 
-      {/* Top Navigation */}
-      <header className="topbar">
-        <div className="container topbar-inner">
-          <a href="#top" className="brand">
-            <span className="brand-mark" aria-hidden="true" />
-            <span>MrRandomish</span>
+      {/* Minimal Header */}
+      <header className="header">
+        <div className="container header-inner">
+          <a href="#top" className="logo">
+            Rudraksh Purohit
           </a>
-
           <nav className="nav" aria-label="Primary">
-            <a href="#buddyos">BuddyOS</a>
-            <a href="#apps">Apps</a>
-            <a href="#books">Books</a>
-            <a href="#hardware">Hardware</a>
-            <a href="#open-source">Open Source</a>
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
-
-          <a className="nav-gh" href={LINKS.github} target="_blank" rel="noopener noreferrer">
-            <Github size={15} />
-            <span>GitHub</span>
-          </a>
         </div>
       </header>
 
       <main id="top">
-        {/* Full-bleed 3D Hero */}
+        {/* Clean Full-Viewport Hero */}
         <section className="hero container">
           <motion.div
-            className="hero-inner"
-            initial={{ opacity: 0, y: 20 }}
+            className="hero-text"
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="kicker mono">
-              <Sparkles size={13} />
-              Jodhpur, India · Class IX · Builder &amp; Author
-            </p>
-            <h1 className="hero-title">
-              Rudraksh Purohit
+            <p className="eyebrow mono">Developer · Robotics · Author</p>
+            <h1>
+              Building local-first software &amp; <em>systems that ship.</em>
             </h1>
-            <p className="hero-sub">
-              I engineer <span>local-first AI desktop software</span>, publish lightweight Windows apps on{' '}
-              <span>Uptodown</span>, build <span>Arduino &amp; ESP32 prototypes</span>, and write{' '}
-              <span>sci-fi mythology fiction</span>.
+            <p className="lead">
+              Class IX student in Jodhpur, India. Creator of BuddyOS, published Windows apps on Uptodown,
+              ESP32 hardware prototypes, and sci-fi mythology fiction.
             </p>
-
-            <div className="hero-actions">
-              <a className="btn btn-light" href="#buddyos">
-                Explore BuddyOS
+            <div className="cta-group">
+              <a href="#work" className="btn btn-primary">
+                Selected Work <ArrowRight size={15} />
               </a>
-              <a
-                className="btn btn-outline"
-                href={LINKS.rboostUptodown}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download size={15} />
-                RBoost PRO
-              </a>
-              <a
-                className="btn btn-outline"
-                href={LINKS.ipchatUptodown}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download size={15} />
-                IP Chat
-              </a>
-              <a
-                className="btn btn-outline"
-                href={LINKS.bribooks}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <BookOpen size={15} />
-                BriBooks
+              <a href="#contact" className="btn btn-quiet">
+                Get in touch
               </a>
             </div>
-          </motion.div>
-
-          <motion.div
-            className="hero-footer mono"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.45, duration: 0.8 }}
-          >
-            <span>BuddyOS v0.3.0 · 3 releases</span>
-            <span>RBoost PRO · 104 downloads on Uptodown</span>
-            <span>The Legend of Kali · 62,844 words</span>
-            <span>Scroll to explore ↓</span>
           </motion.div>
         </section>
 
-        {/* Chapter 1 — BuddyOS Flagship */}
-        <section className="section container" id="buddyos">
-          <motion.div className="chapter-head" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-            <span className="chapter-num mono">01 / FLAGSHIP</span>
-            <h2>BuddyOS</h2>
-            <p>
-              A local-first AI desktop assistant engineered to run smoothly on everyday laptops —
-              with three personalities, offline voice activation, and project-isolated memory.
-            </p>
-          </motion.div>
-
-          <motion.div className="product-stage" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-            <div className="product-copy">
-              <div className="meta-row mono">
-                <span className="tag-accent">v0.3.0 · AGPL-3.0</span>
-                <span>56 commits</span>
-                <span>Win / Linux / macOS builds</span>
-              </div>
-              <h3>Built for privacy, speed, and real desktop control.</h3>
-              <ul className="clean-list">
-                <li><strong>Three personalities:</strong> JARVIS, FRIDAY, and ULTRON with custom wake phrases and double-clap activation.</li>
-                <li><strong>Offline voice &amp; memory:</strong> NVIDIA Parakeet TDT 0.6B v3 (ONNX) + SQLite/FTS5 project-scoped memory with context pruning.</li>
-                <li><strong>Flexible intelligence:</strong> Ollama &amp; LM Studio locally, or cloud APIs — with a desktop overlay, system tray, and CLI <code>Doctor</code>.</li>
-                <li><strong>Everyday hardware target:</strong> Built around an Intel i3-1215U / 8&nbsp;GB RAM laptop.</li>
-              </ul>
-              <p className="honest">
-                Note: Public <code>v0.3.0</code> documents inherited runtime dependencies; removing them for a cleaner standalone architecture is ongoing work.
-              </p>
-              <div className="action-row">
-                <a className="btn btn-light" href={LINKS.buddyosSite} target="_blank" rel="noopener noreferrer">
-                  Visit Website <ArrowUpRight size={15} />
-                </a>
-                <a className="btn btn-outline" href={LINKS.buddyosRepo} target="_blank" rel="noopener noreferrer">
-                  GitHub Repo <ArrowUpRight size={15} />
-                </a>
-                <a className="btn btn-ghost" href={LINKS.buddyosReleases} target="_blank" rel="noopener noreferrer">
-                  Releases <ArrowUpRight size={14} />
-                </a>
-              </div>
+        {/* Uncluttered Interactive Work Index */}
+        <section className="section container" id="work">
+          <div className="section-top">
+            <div>
+              <p className="eyebrow mono">Selected Work</p>
+              <h2>Projects, Books &amp; Prototypes</h2>
             </div>
 
-            <dl className="spec-list mono">
-              {BUDDYOS_SPECS.map(([label, value]) => (
-                <div key={label} className="spec-item">
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
+            <div className="filters" role="tablist" aria-label="Filter work">
+              {FILTERS.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === cat}
+                  className={`filter-btn ${filter === cat ? 'active' : ''}`}
+                  onClick={() => setFilter(cat)}
+                >
+                  {filter === cat && (
+                    <motion.span
+                      layoutId="filterPill"
+                      className="filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="filter-label">{cat}</span>
+                </button>
               ))}
-            </dl>
-          </motion.div>
-        </section>
-
-        {/* Chapter 2 — Interactive Software Showcase */}
-        <section className="section container" id="apps">
-          <motion.div className="chapter-head" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-            <span className="chapter-num mono">02 / PUBLISHED SOFTWARE</span>
-            <h2>Windows Apps &amp; Assistants</h2>
-            <p>Select a project to inspect details and jump straight to its Uptodown download or repository.</p>
-          </motion.div>
-
-          <div className="switcher" role="tablist" aria-label="Software projects">
-            {SOFTWARE_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                role="tab"
-                type="button"
-                aria-selected={activeApp === item.id}
-                className={`switch-tab ${activeApp === item.id ? 'active' : ''}`}
-                onClick={() => setActiveApp(item.id)}
-              >
-                {activeApp === item.id && (
-                  <motion.span className="switch-indicator" layoutId="switchIndicator" transition={{ type: 'spring', stiffness: 360, damping: 32 }} />
-                )}
-                <span className="switch-label">{item.title}</span>
-              </button>
-            ))}
+            </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentApp.id}
-              className="app-panel"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="app-panel-main">
-                <div className="meta-row mono">
-                  <span className="tag-accent">{currentApp.badge}</span>
-                  <span>{currentApp.meta}</span>
-                </div>
-                <h3>{currentApp.title}</h3>
-                <p className="app-tagline">{currentApp.tagline}</p>
-                <p className="app-summary">{currentApp.summary}</p>
-                <div className="action-row">
-                  {currentApp.primary && (
-                    <a className="btn btn-light" href={currentApp.primary.href} target="_blank" rel="noopener noreferrer">
-                      <Download size={15} />
-                      {currentApp.primary.label}
-                    </a>
-                  )}
-                  {currentApp.secondary.map((lnk) => (
-                    <a key={lnk.href} className="btn btn-outline" href={lnk.href} target="_blank" rel="noopener noreferrer">
-                      {lnk.label} <ArrowUpRight size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="app-highlights">
-                <span className="mono tiny-label">KEY HIGHLIGHTS</span>
-                {currentApp.highlights.map((h) => (
-                  <div key={h} className="highlight-row">
-                    <span className="dot" aria-hidden="true" />
-                    <span>{h}</span>
+          <div className="work-list">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((item) => (
+                <motion.button
+                  layout
+                  key={item.id}
+                  type="button"
+                  className="work-row"
+                  onClick={() => setSelected(item)}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <span className="mono row-cat">{item.category}</span>
+                  <div className="row-main">
+                    <strong>{item.title}</strong>
+                    <span>{item.subtitle}</span>
                   </div>
+                  <span className="mono row-year">{item.year}</span>
+                  <ArrowRight size={16} className="row-arrow" />
+                </motion.button>
+              ))}
+            </AnimatePresence>
+          </div>
+          <p className="hint mono">Click any row to inspect specs, Uptodown downloads, and BriBooks links.</p>
+        </section>
+
+        {/* Quiet About & Open Source */}
+        <section className="section container" id="about">
+          <div className="about-grid">
+            <div>
+              <p className="eyebrow mono">About</p>
+              <h2>Practical engineering, across software, hardware, and fiction.</h2>
+              <p className="about-copy">
+                I study in Class IX (Section C) at Happy Hours School, Jodhpur. I completed a 90-hour Advanced Robotics
+                &amp; Embedded Systems course at AS Techies Academy and the Avishkaar Robotics Microdegree.
+              </p>
+              <p className="about-copy">
+                My core stack covers Python, JavaScript, Node.js, Rust, Tauri 2, SQLite/FTS5, Arduino, and ESP32.
+                Academic highlights include SilverZone IOS Level 2 (district &amp; state topper) and 98–100% school results.
+              </p>
+            </div>
+
+            <div className="oss-panel">
+              <p className="eyebrow mono">Open-Source PRs · priyanshusta/ZEHEN</p>
+              <div className="pr-list">
+                {PRS.map((pr) => (
+                  <a key={pr.id} href={pr.href} target="_blank" rel="noopener noreferrer" className="pr-link">
+                    <span className="mono pr-id">{pr.id}</span>
+                    <span>{pr.title}</span>
+                    <ArrowUpRight size={14} />
+                  </a>
                 ))}
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </section>
-
-        {/* Chapter 3 — Author & 3D Books */}
-        <section className="section container" id="books">
-          <motion.div className="chapter-head" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-            <span className="chapter-num mono">03 / AUTHOR &amp; FICTION</span>
-            <h2>Books &amp; Manuscripts</h2>
-            <p>Alongside software and electronics, I write sci-fi mythology fiction. Hover each book to rotate it in 3D.</p>
-          </motion.div>
-
-          <div className="books-layout">
-            {BOOKS.map((book) => (
-              <motion.article
-                key={book.id}
-                className="book-spread"
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.25 }}
-              >
-                <div className="book-viewport">
-                  <div className={`book-3d book-${book.style}`} role="img" aria-label={`3D cover for ${book.titleLines.join(' ')}`}>
-                    <div className="b-face b-front">
-                      <span className="b-kicker mono">{book.kicker}</span>
-                      <div>
-                        <div className="b-title">
-                          {book.titleLines[0]}
-                          <br />
-                          {book.titleLines[1]}
-                        </div>
-                        <div className="b-part mono">{book.part}</div>
-                      </div>
-                      <div className="b-author">Rudraksh Purohit</div>
-                    </div>
-                    <div className="b-face b-spine">
-                      <span>{book.spine}</span>
-                    </div>
-                    <div className="b-face b-pages" />
-                    <div className="b-face b-back" />
-                  </div>
-                </div>
-
-                <div className="book-copy">
-                  <div className="meta-row mono">
-                    <span className="tag-accent">{book.status}</span>
-                    <span>{book.metric}</span>
-                    <span>{book.date}</span>
-                  </div>
-                  <h3 className="serif">{book.titleLines.join(' ')}{book.id === 'kali' ? ' — Part 1' : ''}</h3>
-                  <p>{book.summary}</p>
-                  <dl className="book-facts mono">
-                    {book.facts.map(([k, v]) => (
-                      <div key={k}>
-                        <dt>{k}</dt>
-                        <dd>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  {book.cta && (
-                    <a className="btn btn-light" href={book.cta.href} target="_blank" rel="noopener noreferrer">
-                      <BookOpen size={15} />
-                      {book.cta.label} <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </section>
-
-        {/* Chapter 4 — Hardware Log */}
-        <section className="section container" id="hardware">
-          <motion.div className="chapter-head" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-            <span className="chapter-num mono">04 / HARDWARE &amp; ROBOTICS</span>
-            <h2>Prototypes &amp; Lab Log</h2>
-            <p>Completed physical builds clearly separated from ongoing research explorations.</p>
-          </motion.div>
-
-          <div className="ledger">
-            {HARDWARE.map((item) => (
-              <motion.div
-                key={item.title}
-                className="ledger-row"
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.3 }}
-              >
-                <span className="mono ledger-date">{item.date}</span>
-                <div className="ledger-title">
-                  <Cpu size={15} className="accent-ico" />
-                  <strong>{item.title}</strong>
-                  <span className="mono status-mini">{item.status}</span>
-                </div>
-                <p>
-                  {item.desc}
-                  {item.links && (
-                    <span className="inline-links">
-                      {item.links.map((l) => (
-                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                          {l.label} <ArrowUpRight size={12} />
-                        </a>
-                      ))}
-                    </span>
-                  )}
-                </p>
-                <span className="mono ledger-tech">{item.tech}</span>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Chapter 5 — Open Source PRs */}
-        <section className="section container" id="open-source">
-          <motion.div className="chapter-head" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-            <span className="chapter-num mono">05 / OPEN SOURCE</span>
-            <h2>Pull Requests</h2>
-            <p>Verified external pull requests authored by me — excluding forks and automated dependency updates.</p>
-          </motion.div>
-
-          <div className="ledger">
-            {PRS.map((pr) => (
-              <a key={pr.id} className="ledger-row ledger-link" href={pr.href} target="_blank" rel="noopener noreferrer">
-                <span className="mono pr-num">{pr.id}</span>
-                <div className="ledger-title">
-                  <GitPullRequest size={15} className="accent-ico" />
-                  <strong>{pr.repo}</strong>
-                </div>
-                <p>
-                  <strong>{pr.title}</strong> — {pr.detail}
-                </p>
-                <span className="mono pr-open">Open ↗</span>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* Chapter 6 — Stack & Background */}
-        <section className="section container" id="about">
-          <motion.div className="chapter-head" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-            <span className="chapter-num mono">06 / STACK &amp; BACKGROUND</span>
-            <h2>Tools &amp; Academics</h2>
-          </motion.div>
-
-          <div className="two-col">
-            <div className="stack-table">
-              {STACK.map((row) => (
-                <div key={row.group} className="stack-row">
-                  <span className="mono stack-key">{row.group}</span>
-                  <div className="stack-vals">
-                    {row.items.map((it) => (
-                      <span key={it}>{it}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="bio-col">
-              <ul className="clean-list">
-                <li><strong>Happy Hours School, Jodhpur</strong> — Class IX, Section C (2026–27).</li>
-                <li><strong>AS Techies Academy</strong> — 90-hour Advanced Robotics &amp; Embedded Systems course + digital media internship tasks.</li>
-                <li><strong>Avishkaar</strong> — Robotics Advanced Milestone Microdegree.</li>
-                <li><strong>SilverZone IOS</strong> — Level 2 qualifier, district topper medal, state topper certification.</li>
-                <li><strong>Matrix Olympiad</strong> — Participant (Matrix Academy, Sikar).</li>
-              </ul>
-              <div className="grades mono">
-                <span>VIII Final <strong>98%</strong></span>
-                <span>IX PT1 <strong>100%</strong></span>
-                <span>Half-Yearly <strong>98%</strong></span>
-                <span>PT2 <strong>99%</strong></span>
-              </div>
-              <p className="creative-note">
-                Also developing a <strong>Narrative Game World</strong> (Game Bible &amp; canon leading to Parshuram&apos;s arrival) and directing short cinematic studio animatics.
-              </p>
             </div>
           </div>
         </section>
 
-        {/* Contact */}
-        <section className="section contact container" id="contact">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }}>
-            <span className="chapter-num mono">07 / CONTACT</span>
-            <h2 className="contact-heading serif">
-              Let&apos;s build something <em>worth shipping.</em>
-            </h2>
-            <p className="contact-sub">
-              Reach out about local-first AI, Windows desktop tooling, Arduino/ESP32 prototypes, or sci-fi writing.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-light" href={`mailto:${LINKS.email}`}>
-                <Mail size={15} />
-                {LINKS.email}
-              </a>
-              <button className="btn btn-outline" type="button" onClick={handleCopy}>
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied ? 'Copied' : 'Copy email'}
-              </button>
-              <a className="btn btn-outline" href={LINKS.github} target="_blank" rel="noopener noreferrer">
-                <Github size={15} />
-                GitHub
-              </a>
-              <a className="btn btn-outline" href={LINKS.rboostUptodown} target="_blank" rel="noopener noreferrer">
-                <Download size={15} />
-                RBoost PRO · Uptodown
-              </a>
-              <a className="btn btn-outline" href={LINKS.ipchatUptodown} target="_blank" rel="noopener noreferrer">
-                <Download size={15} />
-                IP Chat · Uptodown
-              </a>
-              <a className="btn btn-outline" href={LINKS.bribooks} target="_blank" rel="noopener noreferrer">
-                <BookOpen size={15} />
-                BriBooks
-              </a>
-              <a className="btn btn-outline" href={LINKS.youtubeRobotics} target="_blank" rel="noopener noreferrer">
-                <Youtube size={15} />
-                Robotics Demos
-              </a>
-            </div>
-          </motion.div>
+        {/* Minimal Contact */}
+        <section className="section container contact" id="contact">
+          <p className="eyebrow mono">Contact</p>
+          <h2 className="serif">Have a project in mind?</h2>
+          <div className="cta-group">
+            <a href={`mailto:${LINKS.email}`} className="btn btn-primary">
+              <Mail size={15} />
+              {LINKS.email}
+            </a>
+            <button type="button" onClick={copyEmail} className="btn btn-quiet">
+              {copied ? <Check size={15} /> : <Copy size={15} />}
+              {copied ? 'Copied' : 'Copy email'}
+            </button>
+            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+              <Github size={15} />
+              GitHub
+            </a>
+          </div>
         </section>
       </main>
 
       <footer className="footer container mono">
-        <span>© {new Date().getFullYear()} Rudraksh Purohit · MrRandomish</span>
-        <span>React · Vite · Three.js · Framer Motion</span>
+        <span>© {new Date().getFullYear()} Rudraksh Purohit</span>
+        <span>MrRandomish · Jodhpur, India</span>
       </footer>
+
+      {/* Interactive Detail Drawer */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            className="drawer-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+          >
+            <motion.aside
+              className="drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.title}
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="drawer-head">
+                <span className="mono drawer-badge">{selected.badge}</span>
+                <button type="button" className="drawer-close" onClick={() => setSelected(null)} aria-label="Close details">
+                  <X size={18} />
+                </button>
+              </div>
+
+              <h3>{selected.title}</h3>
+              <p className="drawer-sub">{selected.subtitle}</p>
+              <p className="drawer-desc">{selected.description}</p>
+
+              {selected.note && <p className="drawer-note">{selected.note}</p>}
+
+              <dl className="drawer-specs mono">
+                {selected.specs.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              {selected.links.length > 0 && (
+                <div className="drawer-actions">
+                  {selected.links.map((lnk) => (
+                    <a
+                      key={lnk.href}
+                      href={lnk.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`btn ${lnk.primary ? 'btn-primary' : 'btn-quiet'}`}
+                    >
+                      {lnk.download && <Download size={15} />}
+                      {lnk.book && <BookOpen size={15} />}
+                      {lnk.label}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
