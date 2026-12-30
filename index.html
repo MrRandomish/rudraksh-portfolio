@@ -1,17 +1,446 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rudraksh Purohit | Tech Portfolio</title>
-  <script type="module" crossorigin src="/rudraksh-portfolio/assets/index-DofvNyL7.js"></script>
-  <link rel="stylesheet" crossorigin href="/rudraksh-portfolio/assets/index-D6p6TSXd.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rudraksh Purohit — Student Developer &amp; Systems Builder</title>
+  <meta name="description" content="Portfolio of Rudraksh Purohit (MrRandomish): Class IX student in Jodhpur building local-first AI desktop software, Windows utilities, and Arduino/ESP32 prototypes.">
+  <meta name="theme-color" content="#111114">
+  <meta property="og:title" content="Rudraksh Purohit — MrRandomish">
+  <meta property="og:description" content="Local-first AI desktop software, lightweight Windows utilities, and Arduino/ESP32 hardware prototypes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mrrandomish.github.io/rudraksh-portfolio/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <div id="root"></div>
-</body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Rudraksh Purohit home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MrRandomish</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" title="Toggle theme">
+          <span aria-hidden="true" id="themeIcon">☾</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container">
+      <p class="eyebrow mono">Jodhpur, India · IST (UTC+5:30) · Class IX</p>
+      <h1>Rudraksh Purohit</h1>
+      <p class="hero-lead">
+        Student developer and independent builder shipping <strong>local-first AI desktop software</strong>,
+        <strong>lightweight Windows utilities</strong>, and <strong>Arduino/ESP32 prototypes</strong>.
+      </p>
+      <p class="hero-sub">
+        Focused on practical automation, offline voice interaction, and tools that stay small and useful on everyday laptops.
+        Outside code and hardware, I write sci-fi mythology fiction.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#buddyos">Explore BuddyOS</a>
+        <a class="btn btn-secondary" href="https://github.com/MrRandomish" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+
+      <dl class="metrics" aria-label="Verified project metrics">
+        <div class="metric">
+          <dt>BuddyOS releases</dt>
+          <dd class="mono">3 <span class="metric-note">(v0.3.0)</span></dd>
+        </div>
+        <div class="metric">
+          <dt>RBoost PRO downloads</dt>
+          <dd class="mono">104 <span class="metric-note">Uptodown</span></dd>
+        </div>
+        <div class="metric">
+          <dt>Robotics training</dt>
+          <dd class="mono">90 hrs <span class="metric-note">AS Techies</span></dd>
+        </div>
+        <div class="metric">
+          <dt>External PRs</dt>
+          <dd class="mono">3 open <span class="metric-note">ZEHEN</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Featured Work -->
+    <section class="section container" id="work">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">01 / Software</p>
+        <h2>Featured Work</h2>
+        <p class="section-desc">Flagship desktop systems and standalone utilities built and distributed publicly.</p>
+      </div>
+
+      <!-- BuddyOS Flagship -->
+      <article class="flagship reveal" id="buddyos">
+        <div class="flagship-top">
+          <div class="tag-row">
+            <span class="tag tag-accent">Flagship · v0.3.0</span>
+            <span class="tag">Active</span>
+            <span class="tag">AGPL-3.0</span>
+          </div>
+          <span class="mono muted">56 commits · Windows / Linux / macOS builds</span>
+        </div>
+
+        <div class="flagship-grid">
+          <div class="flagship-copy">
+            <h3>BuddyOS</h3>
+            <p class="card-hook">
+              A local-first AI desktop assistant with three personalities, offline voice activation,
+              project-scoped memory, and desktop automation.
+            </p>
+            <ul class="detail-list">
+              <li>Three personalities (<strong>JARVIS</strong>, <strong>FRIDAY</strong>, <strong>ULTRON</strong>) with wake phrases and double-clap activation.</li>
+              <li>Project-isolated persistent memory powered by <strong>SQLite + FTS5</strong> with tool-history pruning.</li>
+              <li>Works with local models (<strong>Ollama</strong>, <strong>LM Studio</strong>) and cloud APIs, plus desktop overlay, tray, shortcuts, and a CLI <code>Doctor</code> command.</li>
+              <li>Engineered with everyday hardware in mind (Intel i3-1215U / 8&nbsp;GB RAM); Windows builds verified in release docs.</li>
+            </ul>
+            <p class="honest-note">
+              <strong>Note:</strong> Public <code>v0.3.0</code> still documents inherited runtime dependencies; removing them for a more independent architecture is ongoing work.
+            </p>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://mrrandomish.github.io/BuddyOS/" target="_blank" rel="noopener noreferrer">BuddyOS Website ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MrRandomish/BuddyOS" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/MrRandomish/BuddyOS/releases/latest" target="_blank" rel="noopener noreferrer">Releases ↗</a>
+            </div>
+          </div>
+
+          <aside class="arch-panel" aria-label="BuddyOS technical architecture">
+            <p class="arch-title mono">Architecture</p>
+            <dl class="arch-list">
+              <div><dt>Desktop shell</dt><dd>Tauri 2 · Rust</dd></div>
+              <div><dt>Sidecar runtime</dt><dd>Node.js 24.22.2</dd></div>
+              <div><dt>Memory</dt><dd>SQLite + FTS5</dd></div>
+              <div><dt>Voice</dt><dd>Parakeet TDT 0.6B v3 · ONNX</dd></div>
+              <div><dt>Audio</dt><dd>Rust · CPAL · local DSP</dd></div>
+              <div><dt>Automation</dt><dd>Windows UI Automation · OCR</dd></div>
+              <div><dt>IPC</dt><dd>Windows named pipes</dd></div>
+              <div><dt>Local AI</dt><dd>Ollama · LM Studio</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </article>
+
+      <!-- Secondary Software Grid -->
+      <div class="card-grid reveal">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">Published</span>
+            <span class="mono muted">Windows · v1.1</span>
+          </div>
+          <h3>RBoost PRO</h3>
+          <p class="card-hook">Lightweight Windows PC optimisation and cleanup utility with a dark-mode GUI.</p>
+          <ul class="detail-list compact">
+            <li>One-click optimisation, RAM &amp; Windows service tuning, Chrome/Edge cleanup, and restore point creation.</li>
+            <li>PowerShell-based App Residue Remover; refactored to strip out unnecessary modules and self-checks for faster runs.</li>
+            <li>Listed on Uptodown with <strong>104 downloads</strong> (zero ads or telemetry per README).</li>
+          </ul>
+          <div class="tech-line mono">Python · CustomTkinter · PowerShell · GitHub Pages</div>
+          <div class="card-links">
+            <a class="link-arrow" href="https://mrrandomish.github.io/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+            <a class="link-arrow" href="https://rboost-pro.en.uptodown.com/windows" target="_blank" rel="noopener noreferrer">Uptodown ↗</a>
+            <a class="link-arrow" href="https://github.com/MrRandomish/MrRandomish.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">Released</span>
+            <span class="mono muted">Windows · 2.2 MB</span>
+          </div>
+          <h3>IP Chat</h3>
+          <p class="card-hook">Lightweight command-line messaging utility for direct IP-based one-to-one chat.</p>
+          <ul class="detail-list compact">
+            <li>No account registration and no central messaging server described in its release listing.</li>
+            <li>Co-owned Windows application distributed as a compact <strong>2.2&nbsp;MB</strong> installer (<code>ChatAppSetup.exe</code>).</li>
+            <li>Published under <code>The_Rudraksh</code> on itch.io and listed on Uptodown.</li>
+          </ul>
+          <div class="tech-line mono">Windows Installer · CLI · Netlify · GitHub Pages</div>
+          <div class="card-links">
+            <a class="link-arrow" href="https://ipchat.netlify.app" target="_blank" rel="noopener noreferrer">Web Page ↗</a>
+            <a class="link-arrow" href="https://ip-chat.en.uptodown.com/windows" target="_blank" rel="noopener noreferrer">Uptodown ↗</a>
+            <a class="link-arrow" href="https://github.com/MrRandomish/chatappdownload" target="_blank" rel="noopener noreferrer">Installer Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">In Development</span>
+            <span class="mono muted">Aug 2025 – Aug 2026</span>
+          </div>
+          <h3>3D Python JARVIS Assistant</h3>
+          <p class="card-hook">Autonomous desktop voice assistant with a Siri-style minimise orb interface.</p>
+          <ul class="detail-list compact">
+            <li>Local Python assistant (<code>agent.py</code>) exploring background voice-mode integration, LiveKit, and Gemini API.</li>
+            <li>Architected around unprompted autonomy, a compact orb UI, and Inno Setup Windows packaging.</li>
+          </ul>
+          <div class="tech-line mono">Python · LiveKit · Gemini API · Inno Setup</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hardware & Robotics -->
+    <section class="section container" id="hardware">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">02 / Hardware &amp; Research</p>
+        <h2>Prototypes &amp; Robotics</h2>
+        <p class="section-desc">Completed hardware prototypes clearly separated from ongoing research concepts.</p>
+      </div>
+
+      <div class="card-grid card-grid-2 reveal">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">Prototype</span>
+            <span class="mono muted">Dec 2025</span>
+          </div>
+          <h3>IoT Smart Pill Dispenser</h3>
+          <p class="card-hook">Automated, time-synced medication dispenser with pickup verification.</p>
+          <p class="card-body">
+            ESP32 firmware synced via free NTP time servers and Arduino IoT Cloud to trigger two servos, sound an alert buzzer,
+            and verify pill retrieval using an IR confirmation sensor.
+          </p>
+          <div class="tech-line mono">ESP32 · Arduino C/C++ · NTP · Arduino IoT Cloud · Servos · IR Sensor</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">Prototype</span>
+            <span class="mono muted">Aug 2026</span>
+          </div>
+          <h3>CropCraft Digital Banker</h3>
+          <p class="card-hook">Electronic ATM and balance tracker for an agricultural board game.</p>
+          <p class="card-body">
+            Designed for the Kaushal Vikas school project: an Arduino-based digital banker using pushbuttons and an LCD module
+            to add, deduct, and store player balances during gameplay.
+          </p>
+          <div class="tech-line mono">Arduino · Pushbuttons · LCD Module</div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">Completed</span>
+            <span class="mono muted">Avishkaar Microdegree</span>
+          </div>
+          <h3>Chaukidaar Patrol Bot &amp; ArcherBot</h3>
+          <p class="card-hook">Autonomous patrol and mechanism-based robotics builds.</p>
+          <p class="card-body">
+            Assembled and programmed with embedded sensors and actuators as part of the Avishkaar Robotics Advanced Milestone Microdegree.
+          </p>
+          <div class="card-links">
+            <a class="link-arrow" href="https://youtube.com/playlist?list=PL3hkN9Kle2_BYDD1IM5_Z_0zsn-NvhpJu&amp;si=e5YymhTIqzkaCAIs" target="_blank" rel="noopener noreferrer">YouTube Demos ↗</a>
+            <a class="link-arrow" href="https://drive.google.com/file/d/1VJohU5D2HJjt7fQQYcbhyvF_FtTNkxbv/view?usp=sharing" target="_blank" rel="noopener noreferrer">Certificate ↗</a>
+          </div>
+        </article>
+
+        <article class="card card-dashed">
+          <div class="card-top">
+            <span class="tag">Research Concepts</span>
+            <span class="mono muted">Exploratory</span>
+          </div>
+          <h3>Ultrasonic Sensing &amp; Optical Study</h3>
+          <p class="card-hook">Early-stage hardware and physics questions under exploration.</p>
+          <p class="card-body">
+            Investigating a low-cost servo-mounted ultrasonic scanning system inspired by bat echolocation (Arduino/ESP32),
+            plus an independent question on printed micro-irregularities and viewer-light invariance.
+          </p>
+          <div class="tech-line mono">Arduino / ESP32 · Ultrasonic Sensors · Servos · Signal Analysis</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Open Source -->
+    <section class="section container" id="open-source">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">03 / Open Source</p>
+        <h2>Contributions</h2>
+        <p class="section-desc">Pull requests authored by me — separate from forks and automated dependency updates.</p>
+      </div>
+
+      <div class="pr-list reveal">
+        <a class="pr-item" href="https://github.com/priyanshusta/ZEHEN/pull/11" target="_blank" rel="noopener noreferrer">
+          <span class="pr-badge mono">#11</span>
+          <div class="pr-body">
+            <strong>priyanshusta/ZEHEN — Fix <code>selftest()</code> offline fallback</strong>
+            <p>Stubs <code>_llama_ready</code> and <code>LOCAL_FILE</code> alongside <code>local_llm</code> so <code>python zehen.py --test</code> passes without the 1.1&nbsp;GB offline model.</p>
+          </div>
+          <span class="tag tag-open">Open ↗</span>
+        </a>
+
+        <a class="pr-item" href="https://github.com/priyanshusta/ZEHEN/pull/12" target="_blank" rel="noopener noreferrer">
+          <span class="pr-badge mono">#12</span>
+          <div class="pr-body">
+            <strong>priyanshusta/ZEHEN — Stub <code>LOCAL_FILE</code> in <code>test_ai_answers.py</code></strong>
+            <p>Ensures <code>_do_myself()</code> delegates to the mocked <code>_agent</code> in environments without an API key or local model.</p>
+          </div>
+          <span class="tag tag-open">Open ↗</span>
+        </a>
+
+        <a class="pr-item" href="https://github.com/priyanshusta/ZEHEN/pull/13" target="_blank" rel="noopener noreferrer">
+          <span class="pr-badge mono">#13</span>
+          <div class="pr-body">
+            <strong>priyanshusta/ZEHEN — Handle missing <code>uiautomation</code> in <code>ui_tabs()</code></strong>
+            <p>Moves the optional import inside <code>try:</code> so <code>ui_tabs()</code> returns <code>[]</code> cleanly instead of crashing callers like <code>go_url()</code>.</p>
+          </div>
+          <span class="tag tag-open">Open ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Technical Stack -->
+    <section class="section container" id="stack">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">04 / Stack</p>
+        <h2>Tools I Actually Use</h2>
+        <p class="section-desc">Grouped by real project usage rather than self-assigned ratings.</p>
+      </div>
+
+      <div class="stack-grid reveal">
+        <div class="stack-group">
+          <h3>Actively shipped</h3>
+          <div class="pill-wrap">
+            <span>Python</span><span>JavaScript</span><span>Node.js</span><span>Rust</span>
+            <span>Tauri 2</span><span>CustomTkinter</span><span>HTML</span><span>CSS</span><span>PowerShell</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Data, voice &amp; desktop AI</h3>
+          <div class="pill-wrap">
+            <span>SQLite</span><span>FTS5</span><span>ONNX Runtime</span><span>Parakeet TDT</span>
+            <span>CPAL</span><span>Windows UI Automation</span><span>OCR</span><span>Ollama</span><span>LM Studio</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Hardware &amp; distribution</h3>
+          <div class="pill-wrap">
+            <span>Arduino Uno</span><span>ESP32</span><span>Arduino IoT Cloud</span><span>NTP</span>
+            <span>Git &amp; GitHub</span><span>GitHub Actions</span><span>GitHub Pages</span><span>NSIS</span><span>Inno Setup</span><span>Netlify</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Exploring / learning</h3>
+          <div class="pill-wrap">
+            <span>Arduino C/C++</span><span>Assembly</span><span>LiveKit</span><span>Gemini API</span><span>MCP</span><span>Open WebUI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Timeline -->
+    <section class="section container" id="about">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">05 / Background</p>
+        <h2>Timeline &amp; Highlights</h2>
+      </div>
+
+      <div class="about-grid reveal">
+        <div>
+          <ol class="timeline">
+            <li>
+              <span class="mono tl-date">Dec 2026</span>
+              <div>
+                <strong>BuddyOS engineering &amp; ZEHEN PRs</strong>
+                <p>Published BuddyOS v0.1.0–v0.3.0, continued architecture refinement, redesigned this portfolio, and opened PRs #11–#13 on <code>priyanshusta/ZEHEN</code>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono tl-date">Aug 2026</span>
+              <div>
+                <strong>CropCraft Digital Banker</strong>
+                <p>Built the Arduino LCD balance tracker prototype for the Kaushal Vikas board game project.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono tl-date">May – Jul 2026</span>
+              <div>
+                <strong>Author &amp; sci-fi mythology writing</strong>
+                <p>Self-published <em>A Ghostly Ghast</em> on BriBooks and completed the 62,844-word manuscript <em>The Legend of Kali – Part 1</em>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono tl-date">Dec 2025</span>
+              <div>
+                <strong>IoT Smart Pill Dispenser</strong>
+                <p>Completed the ESP32 + NTP + Arduino IoT Cloud prototype with dual servos and IR confirmation.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono tl-date">Aug 2025</span>
+              <div>
+                <strong>RBoost PRO v1.1 on Uptodown</strong>
+                <p>Packaged and published the Python/CustomTkinter Windows optimiser utility (104 downloads).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="edu-panel">
+          <h3>Education &amp; Recognition</h3>
+          <ul class="detail-list">
+            <li><strong>Happy Hours School, Jodhpur</strong> — Class IX, Section C (2026–27).</li>
+            <li><strong>AS Techies Academy</strong> — 90-hour Advanced Robotics &amp; Embedded Systems course + digital media internship tasks.</li>
+            <li><strong>Avishkaar</strong> — Robotics Advanced Milestone Microdegree.</li>
+            <li><strong>SilverZone IOS</strong> — Level 2 qualifier, district topper medal, state topper certification.</li>
+            <li><strong>Matrix Olympiad</strong> — Participant (Matrix Academy, Sikar).</li>
+          </ul>
+          <div class="grade-row mono">
+            <span>VIII Final: <strong>98%</strong></span>
+            <span>IX PT1: <strong>100%</strong></span>
+            <span>Half-Yearly: <strong>98%</strong></span>
+            <span>PT2: <strong>99%</strong></span>
+          </div>
+          <p class="side-note">
+            <strong>Creative work:</strong> Also developing a narrative game world and directing short cinematic studio animatics.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact">
+      <div class="contact-card reveal">
+        <p class="eyebrow mono">06 / Contact</p>
+        <h2>Let's build something practical.</h2>
+        <p class="section-desc">
+          Happy to talk about local-first AI, Python desktop tooling, Windows automation, or Arduino/ESP32 prototypes.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:rudrakshpu8@gmail.com">rudrakshpu8@gmail.com</a>
+          <button class="btn btn-secondary" id="copyEmail" type="button" data-email="rudrakshpu8@gmail.com">Copy email</button>
+          <a class="btn btn-ghost" href="https://github.com/MrRandomish" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://youtube.com/playlist?list=PL3hkN9Kle2_BYDD1IM5_Z_0zsn-NvhpJu&amp;si=e5YymhTIqzkaCAIs" target="_blank" rel="noopener noreferrer">YouTube Demos ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span class="mono">© <span id="year">2026</span> Rudraksh Purohit · MrRandomish</span>
+    <span class="muted">Built with plain HTML, CSS &amp; JS — zero trackers.</span>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
 </html>
